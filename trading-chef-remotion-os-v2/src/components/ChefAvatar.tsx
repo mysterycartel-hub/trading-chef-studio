@@ -1,5 +1,4 @@
 import React from "react";
-import { Img, staticFile } from "remotion";
 import type { ChefPose } from "../types/sceneTypes";
 
 type Props = {
@@ -9,13 +8,11 @@ type Props = {
   y?: number;
 };
 
-const poseFile: Record<ChefPose, string> = {
-  confident: "chef/chef-confident.png",
-  teaching: "chef/chef-teaching.png",
-  warning: "chef/chef-warning.png",
-  celebrating: "chef/chef-celebrating.png",
-};
-
+/**
+ * ChefAvatar renders a placeholder badge when avatar PNGs are missing.
+ * To enable real images, drop chef-confident.png etc. into public/chef/
+ * and switch the inner content to use Remotion's <Img> component.
+ */
 export const ChefAvatar: React.FC<Props> = ({
   pose = "confident",
   size = 220,
@@ -42,21 +39,10 @@ export const ChefAvatar: React.FC<Props> = ({
         fontWeight: 900,
         textAlign: "center",
         color: "#111",
+        fontSize: size * 0.12,
       }}
     >
-      <Img
-        src={staticFile(poseFile[pose])}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          position: "absolute",
-        }}
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = "none";
-        }}
-      />
-      <div>CHEF<br />{pose.toUpperCase()}</div>
+      <div>👨‍🍳<br />{pose.toUpperCase()}</div>
     </div>
   );
 };
